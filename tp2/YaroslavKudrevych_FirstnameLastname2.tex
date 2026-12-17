@@ -55,9 +55,9 @@ An estimator $\hat{\theta}_n$ is consistent if it converges in probability when 
 
 \begin{solution}  % ANSWER HERE
 
-\paragraph{i.i.d.\ case.} If $X_1,\dots,X_n$ are \iid with mean $\mu$ and variance $\sigma^2<\infty$, then $\EE[(\bar X_n-\mu)^2]=\sigma^2/n$, so the sample mean converges at rate $1/\sqrt{n}$: $\bar X_n-\mu=\bigo_{\PP}(n^{-1/2})$ (and $\sqrt{n}(\bar X_n-\mu)\xrightarrow{\mathcal{D}}\mathcal{N}(0,\sigma^2)$ by the CLT).
+\paragraph{i.i.d.\ case.} If $X_1,\dots,X_n$ are \iid with mean $\mu$ and variance $\sigma^2<\infty$, then $\EE[(\bar X_n-\mu)^2]=\sigma^2/n$, so the sample mean converges at rate $1/\sqrt{n}$: $\bar X_n-\mu=\bigo_{\PP}(n^{-1/2})$.
 
-\paragraph{Weakly stationary case.} Let $\mu=\EE[Y_t]$ and $\gamma(k)=\mathrm{Cov}(Y_t,Y_{t+k})=\gamma(-k)$. Since $\EE[\bar Y_n]=\mu$ and there are $n-|k|$ pairs $(s,t)\in\{1,\dots,n\}^2$ with $t-s=k$,
+\paragraph{Weakly stationary case.} Let $\mu=\EE[Y_t]$ and $\gamma(k)=\mathrm{Cov}(Y_t,Y_{t+k})$. Since $\EE[\bar Y_n]=\mu$ and there are $n-|k|$ pairs $(s,t)\in\{1,\dots,n\}^2$ with $t-s=k$,
 \begin{align*}
 \EE[(\bar Y_n-\mu)^2]
 = \frac{1}{n^2}\sum_{s=1}^{n}\sum_{t=1}^{n}\gamma(t-s)
@@ -65,9 +65,9 @@ An estimator $\hat{\theta}_n$ is consistent if it converges in probability when 
 \leq \frac{1}{n}\sum_{k\in\ZZ}|\gamma(k)|
 = \frac{C}{n},
 \end{align*}
-with $C=\sum_{k\in\ZZ}|\gamma(k)|<+\infty$. Hence $\bar Y_n\to\mu$ in $L_2$, thus in probability (Chebyshev: $\PP(|\bar Y_n-\mu|>\epsilon)\leq C/(n\epsilon^2)\to0$), so $\bar Y_n$ is consistent.
+with $C=\sum_{k\in\ZZ}|\gamma(k)|<+\infty$. Hence $\bar Y_n\to\mu$ in $L_2$, thus in probability, so $\bar Y_n$ is consistent.
 
-Moreover, $\EE[(\sqrt{n}(\bar Y_n-\mu))^2]\leq C$, so $\bar Y_n-\mu=\bigo_{\PP}(n^{-1/2})$: the same rate as in the \iid case. More precisely, by dominated convergence, $n\var(\bar Y_n)\to\sum_{k\in\ZZ}\gamma(k)$ (the long-run variance), which plays the role of $\sigma^2$ (the \iid case being $\gamma(k)=\sigma^2\one_{k=0}$).
+Moreover, $\EE[(\sqrt{n}(\bar Y_n-\mu))^2]\leq C$, so $\bar Y_n-\mu=\bigo_{\PP}(n^{-1/2})$: the same rate as in the \iid case.
 
 \end{solution}
 
@@ -100,16 +100,16 @@ Wold's theorem states that any weakly stationary process can be written as the s
 \EE(Y_tY_{t-k}) &= \lim_{N\to\infty}\sum_{i=0}^{N}\sum_{j=0}^{N}\psi_i\psi_j\,\EE[\varepsilon_{t-i}\varepsilon_{t-k-j}]
 = \sigma_\varepsilon^2\sum_{j=0}^{\infty}\psi_j\psi_{j+k}\qquad(k\geq0),
 \end{align*}
-since only the terms with $i=j+k$ remain (the series converges by Cauchy--Schwarz). The mean is constant, the variance is finite, and $\EE(Y_tY_{t-k})$ depends only on $k$, so the process is \textbf{weakly stationary}, with $\gamma(k)=\sigma_\varepsilon^2\sum_{j\geq0}\psi_j\psi_{j+|k|}$.
+since only the terms with $i=j+k$ remain. The mean is constant, the variance is finite, and $\EE(Y_tY_{t-k})$ depends only on $k$, so the process is \textbf{weakly stationary}, with $\gamma(k)=\sigma_\varepsilon^2\sum_{j\in\ZZ}\psi_j\psi_{j+k}$ for all $k\in\ZZ$ (setting $\psi_j=0$ for $j<0$).
 
-\paragraph{Power spectrum.} With a sampling frequency of 1~Hz and $\psi_j=0$ for $j<0$, we have $\gamma(k)=\sigma_\varepsilon^2\sum_{j\in\ZZ}\psi_j\psi_{j+k}$ for all $k\in\ZZ$. Substituting $l=j+k$,
+\paragraph{Power spectrum.} Substituting $l=j+k$,
 \begin{align*}
 S(f) &= \sum_{k\in\ZZ}\gamma(k)e^{-2\pi\iu fk}
 = \sigma_\varepsilon^2\sum_{k\in\ZZ}\sum_{j\in\ZZ}\psi_j\psi_{j+k}e^{-2\pi\iu f(j+k)}e^{2\pi\iu fj}\\
 &= \sigma_\varepsilon^2\Big(\sum_{l\geq0}\psi_l e^{-2\pi\iu fl}\Big)\Big(\sum_{j\geq0}\psi_j e^{2\pi\iu fj}\Big)
 = \sigma_\varepsilon^2\,|\phi(e^{-2\pi\iu f})|^2,
 \end{align*}
-since the $\psi_j$ are real: $Y$ is white noise filtered by the transfer function $\phi(e^{-2\pi\iu f})$. Fubini justifies rearranging the sums when $\sum_j|\psi_j|<\infty$. Under square summability alone, Parseval gives $\int_{-1/2}^{1/2}\sigma_\varepsilon^2|\phi(e^{-2\pi\iu f})|^2e^{2\pi\iu fk}\,\dd f=\gamma(k)$, so the result still holds.
+since the $\psi_j$ are real. Parseval gives $\int_{-1/2}^{1/2}\sigma_\varepsilon^2|\phi(e^{-2\pi\iu f})|^2e^{2\pi\iu fk}\,\dd f=\gamma(k)$, so the result holds even without absolute summability of $\psi$.
 
 \end{solution}
 
@@ -160,11 +160,7 @@ Properties on the roots of this polynomial drive the behavior of this process.
 
 \paragraph{Correlograms.} With real roots, $\gamma$ is a sum of two geometric sequences. With complex roots $re^{\pm\iu\theta}$, the two terms are conjugate, so $\gamma(\tau)=C\,r^{-\tau}\cos(\theta\tau+c)$ (for constants $C,c$) is a damped sinusoid. Hence the \textbf{first} correlogram (damped oscillation) has \textbf{complex roots}, and the \textbf{second} (monotone decay) has \textbf{real roots}.
 
-\paragraph{Power spectrum.} Applying Question~2 with $\sum_j\psi_jz^j=1/\phi(z)$,
-\begin{align*}
-S(f)=\frac{\sigma_\varepsilon^2}{|\phi(e^{-2\pi\iu f})|^2}
-=\frac{\sigma_\varepsilon^2}{|1-e^{-2\pi\iu f}/r_1|^2\,|1-e^{-2\pi\iu f}/r_2|^2}.
-\end{align*}
+\paragraph{Power spectrum.} By Question~2, $S(f)=\sigma_\varepsilon^2/|\phi(e^{-2\pi\iu f})|^2$.
 
 \paragraph{Simulation.} Expanding $\phi(z)=(1-z/r_1)(1-z/r_2)$ with $r_{1,2}=re^{\pm\iu\theta}$ gives $\phi_1=2\cos\theta/r\approx0.952$ and $\phi_2=-1/r^2\approx-0.907$. We simulate the process with \code{statsmodels} ($\sigma_\varepsilon=1$, 500 warmup samples discarded) and smooth the periodogram with Welch's method (256-sample windows); see Figure~\ref{fig:q-ar-2}.
 
